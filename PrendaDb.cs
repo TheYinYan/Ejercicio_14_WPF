@@ -12,13 +12,7 @@ namespace Ejercicio_14_WPF
     {
         public static void Insertar(Prenda prenda)
         {
-            string sql = @"
-                INSERT INTO Prenda
-                (Nombre, TipoPrenda, Color, Temporada,
-                 Estilo, Descripcion, Icono)
-                VALUES
-                (@nombre, @tipo, @color, @temporada,
-                 @estilo, @descripcion, @icono);";
+            string sql = "INSERT INTO Prenda (Nombre, TipoPrenda, Color, Temporada, Estilo, Descripcion, Icono) VALUES (@nombre, @tipo, @color, @temporada, @estilo, @descripcion, @icono);";
 
             Db.Ejecutar(sql,
                 new SQLiteParameter("@nombre", prenda.Nombre),
@@ -32,16 +26,7 @@ namespace Ejercicio_14_WPF
 
         public static void Actualizar(Prenda prenda)
         {
-            string sql = @"
-                UPDATE Prenda SET
-                    Nombre = @nombre,
-                    TipoPrenda = @tipo,
-                    Color = @color,
-                    Temporada = @temporada,
-                    Estilo = @estilo,
-                    Descripcion = @descripcion,
-                    Icono = @icono
-                WHERE Id = @id;";
+            string sql = "UPDATE Prenda SET Nombre = @nombre, TipoPrenda = @tipo, Color = @color, Temporada = @temporada, Estilo = @estilo, Descripcion = @descripcion, Icono = @icono WHERE Id = @id;";
 
             Db.Ejecutar(sql,
                 new SQLiteParameter("@nombre", prenda.Nombre),
@@ -64,15 +49,12 @@ namespace Ejercicio_14_WPF
 
         public static List<Prenda> ObtenerTodos()
         {
-            DataTable tabla = Db.Consultar(
-                "SELECT * FROM Prenda ORDER BY Nombre;");
+            DataTable tabla = Db.Consultar("SELECT * FROM Prenda ORDER BY Nombre;");
 
             List<Prenda> lista = new List<Prenda>();
 
             foreach (DataRow fila in tabla.Rows)
-            {
                 lista.Add(DesdeFila(fila));
-            }
 
             return lista;
         }
@@ -82,13 +64,13 @@ namespace Ejercicio_14_WPF
             return new Prenda
             {
                 Id = Convert.ToInt32(fila["Id"]),
-                Nombre = fila["Nombre"].ToString(),
-                TipoPrenda = fila["TipoPrenda"].ToString(),
-                Color = fila["Color"].ToString(),
-                Temporada = fila["Temporada"].ToString(),
-                Estilo = fila["Estilo"].ToString(),
-                Descripcion = fila["Descripcion"].ToString(),
-                Icono = fila["Icono"].ToString()
+                Nombre = fila["Nombre"].ToString()!,
+                TipoPrenda = fila["TipoPrenda"].ToString()!,
+                Color = fila["Color"].ToString()!,
+                Temporada = fila["Temporada"].ToString()!,
+                Estilo = fila["Estilo"].ToString()!,
+                Descripcion = fila["Descripcion"].ToString()!,
+                Icono = fila["Icono"].ToString()!
             };
         }
     }

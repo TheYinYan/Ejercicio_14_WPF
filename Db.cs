@@ -18,8 +18,7 @@ namespace HolaMundoWPF
             SQLiteConnection con = new SQLiteConnection(Cadena);
             con.Open();
 
-            using (SQLiteCommand cmd =
-                new SQLiteCommand("PRAGMA foreign_keys = ON;", con))
+            using (SQLiteCommand cmd = new SQLiteCommand("PRAGMA foreign_keys = ON;", con))
             {
                 cmd.ExecuteNonQuery();
             }
@@ -47,15 +46,14 @@ namespace HolaMundoWPF
             }
         }
 
-        public static DataTable Consultar(
-            string sql, params SQLiteParameter[] ps)
+        public static DataTable Consultar(string sql, params SQLiteParameter[] ps)
         {
             using (SQLiteConnection con = Abrir())
             using (SQLiteCommand cmd = new SQLiteCommand(sql, con))
             {
                 cmd.Parameters.AddRange(ps);
 
-                SQLiteDataAdapter da = new SQLiteDataAdapter(cmd);
+                var da = new SQLiteDataAdapter(cmd);
 
                 DataTable tabla = new DataTable();
                 da.Fill(tabla);
@@ -64,8 +62,7 @@ namespace HolaMundoWPF
             }
         }
 
-        public static int Ejecutar(
-            string sql, params SQLiteParameter[] ps)
+        public static int Ejecutar(string sql, params SQLiteParameter[] ps)
         {
             using (SQLiteConnection con = Abrir())
             using (SQLiteCommand cmd = new SQLiteCommand(sql, con))
